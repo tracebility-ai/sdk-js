@@ -1,7 +1,7 @@
-# tracebility-langsmith (TypeScript)
+# langprobe-langsmith (TypeScript)
 
 Drop-in TypeScript adapter that lets LangSmith-style code post to a
-self-hosted **tracebility** ingest host. Same `Client`, `traceable`,
+self-hosted **langprobe** ingest host. Same `Client`, `traceable`,
 and `wrapOpenAI` / `wrapAnthropic` surface; different backend.
 
 > Nominative fair use only. This package is not affiliated with or
@@ -11,14 +11,14 @@ and `wrapOpenAI` / `wrapAnthropic` surface; different backend.
 ## Install
 
 ```bash
-npm install tracebility-langsmith
+npm install langprobe-langsmith
 ```
 
 ## Migrate
 
 ```diff
 - import { Client, traceable } from "langsmith";
-+ import { Client, traceable } from "tracebility-langsmith";
++ import { Client, traceable } from "langprobe-langsmith";
 ```
 
 That is the whole change.
@@ -29,8 +29,8 @@ The shim honors the same env vars as the real LangSmith client:
 
 | Env var | Purpose |
 |---|---|
-| `LANGSMITH_ENDPOINT` (or `LANGCHAIN_ENDPOINT`) | tracebility ingest host |
-| `LANGSMITH_API_KEY`  (or `LANGCHAIN_API_KEY`)  | bearer token (tracebility ingest key) |
+| `LANGSMITH_ENDPOINT` (or `LANGCHAIN_ENDPOINT`) | langprobe ingest host |
+| `LANGSMITH_API_KEY`  (or `LANGCHAIN_API_KEY`)  | bearer token (langprobe ingest key) |
 | `LANGSMITH_PROJECT`  (or `LANGCHAIN_PROJECT`)  | default project |
 
 Constructor options override env.
@@ -38,7 +38,7 @@ Constructor options override env.
 ## Use
 
 ```ts
-import { Client, traceable } from "tracebility-langsmith";
+import { Client, traceable } from "langprobe-langsmith";
 
 const client = new Client();
 
@@ -62,19 +62,19 @@ Nested `traceable` calls form a tree via `AsyncLocalStorage`
 
 ```ts
 import OpenAI from "openai";
-import { wrapOpenAI } from "tracebility-langsmith";
+import { wrapOpenAI } from "langprobe-langsmith";
 
 const openai = wrapOpenAI(new OpenAI());
 await openai.chat.completions.create({
   model: "gpt-4o-mini",
   messages: [{ role: "user", content: "hi" }],
 });
-// → one tracebility run per call
+// → one langprobe run per call
 ```
 
 ```ts
 import Anthropic from "@anthropic-ai/sdk";
-import { wrapAnthropic } from "tracebility-langsmith";
+import { wrapAnthropic } from "langprobe-langsmith";
 
 const anthropic = wrapAnthropic(new Anthropic());
 await anthropic.messages.create({
@@ -102,5 +102,5 @@ application code:
   vendor SDK call with one run per invocation
 
 The read-side (`readRun`, `listRuns`, `readProject`) is intentionally
-**not** implemented. tracebility's read API has a different shape;
-use the native tracebility JS SDK for queries.
+**not** implemented. langprobe's read API has a different shape;
+use the native langprobe JS SDK for queries.

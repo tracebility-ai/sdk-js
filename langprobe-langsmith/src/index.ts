@@ -1,23 +1,23 @@
 /**
- * tracebility LangSmith-compat shim (TypeScript port).
+ * langprobe LangSmith-compat shim (TypeScript port).
  *
  * Drop-in adapter for codebases that already call into the LangSmith
- * `Client` surface. Point this at a tracebility ingest host and the
- * same code keeps working — runs land in tracebility's ClickHouse
+ * `Client` surface. Point this at a langprobe ingest host and the
+ * same code keeps working — runs land in langprobe's ClickHouse
  * without SDK rewrites.
  *
  * Nominative fair use only. The package name is
- * `tracebility-langsmith`; we do not ship a package named
+ * `langprobe-langsmith`; we do not ship a package named
  * `langsmith`. The import is intentionally close to the real
  * LangSmith JS client so the migration is one line:
  *
  *   - import { Client, traceable } from "langsmith";
- *   + import { Client, traceable } from "tracebility-langsmith";
+ *   + import { Client, traceable } from "langprobe-langsmith";
  *
  * This shim covers the WRITE path. The read API surface
  * (`readRun`, `listRuns`, `readProject`) lives on the native
- * tracebility JS SDK because the read shapes meaningfully differ
- * between LangSmith and tracebility — pretending otherwise would
+ * langprobe JS SDK because the read shapes meaningfully differ
+ * between LangSmith and langprobe — pretending otherwise would
  * mask bugs.
  */
 

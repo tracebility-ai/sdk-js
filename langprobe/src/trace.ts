@@ -1,5 +1,5 @@
 /**
- * `trace` — wrap a function so each call emits one tracebility run.
+ * `trace` — wrap a function so each call emits one langprobe run.
  * `span` — context-managed sub-span inside a `trace` run.
  *
  * Threads `run_id` and `parent_span_id` through nested calls via
@@ -102,7 +102,7 @@ export function trace<F extends (...args: never[]) => unknown>(
           name: runName,
           kind: runKind,
           status: "error",
-          sdk: "tracebility-ts",
+          sdk: "langprobe-ts",
           start_time: start,
           end_time: end,
           inputs: safeStringify({ args }),
@@ -125,7 +125,7 @@ export function trace<F extends (...args: never[]) => unknown>(
               name: runName,
               kind: runKind,
               status: "ok",
-              sdk: "tracebility-ts",
+              sdk: "langprobe-ts",
               start_time: start,
               end_time: end,
               inputs: safeStringify({ args }),
@@ -144,7 +144,7 @@ export function trace<F extends (...args: never[]) => unknown>(
               name: runName,
               kind: runKind,
               status: "error",
-              sdk: "tracebility-ts",
+              sdk: "langprobe-ts",
               start_time: start,
               end_time: end,
               inputs: safeStringify({ args }),
@@ -165,7 +165,7 @@ export function trace<F extends (...args: never[]) => unknown>(
         name: runName,
         kind: runKind,
         status: "ok",
-        sdk: "tracebility-ts",
+        sdk: "langprobe-ts",
         start_time: start,
         end_time: end,
         inputs: safeStringify({ args }),

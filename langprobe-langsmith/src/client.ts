@@ -8,7 +8,7 @@
  *   - batchIngestRuns → POST /runs/batch
  *
  * Read methods (`readRun`, `listRuns`, `readProject`) deliberately
- * not implemented; tracebility's read shapes differ from LangSmith's.
+ * not implemented; langprobe's read shapes differ from LangSmith's.
  *
  * Configuration honors the LangSmith env vars so an existing setup
  * migrates without code changes:
@@ -150,7 +150,7 @@ export class Client {
       this.fetchImpl = fetch.bind(globalThis);
     } else {
       throw new Error(
-        "tracebility-langsmith: fetch is not available. Pass options.fetchImpl or upgrade to Node 18+.",
+        "langprobe-langsmith: fetch is not available. Pass options.fetchImpl or upgrade to Node 18+.",
       );
     }
   }
@@ -281,7 +281,7 @@ export class Client {
   private headers(): Record<string, string> {
     const h: Record<string, string> = {
       "content-type": "application/json",
-      "user-agent": `tracebility-langsmith/0.0.1`,
+      "user-agent": `langprobe-langsmith/0.0.1`,
     };
     if (this.apiKey) {
       h["authorization"] = `Bearer ${this.apiKey}`;
@@ -311,7 +311,7 @@ export class Client {
       if (!res.ok) {
         const text = (await res.text().catch(() => "")).slice(0, 500);
         throw new Error(
-          `tracebility ingest returned ${res.status}: ${text}`,
+          `langprobe ingest returned ${res.status}: ${text}`,
         );
       }
     } finally {

@@ -3,8 +3,8 @@
  *
  * Configuration env vars:
  *
- *   TRACEBILITY_INGEST_URL   → ingest-api host
- *   TRACEBILITY_INGEST_KEY   → bearer token
+ *   LANGPROBE_INGEST_URL   → ingest-api host
+ *   LANGPROBE_INGEST_KEY   → bearer token
  */
 
 import { HTTP, envFirst } from "./_http.js";
@@ -28,11 +28,11 @@ export class IngestClient {
   constructor(opts: IngestClientOptions = {}) {
     const url =
       opts.apiUrl ??
-      envFirst("TRACEBILITY_INGEST_URL", "LANGSMITH_ENDPOINT") ??
+      envFirst("LANGPROBE_INGEST_URL", "LANGSMITH_ENDPOINT") ??
       "http://localhost:7080";
     const key =
       opts.apiKey ??
-      envFirst("TRACEBILITY_INGEST_KEY", "LANGSMITH_API_KEY");
+      envFirst("LANGPROBE_INGEST_KEY", "LANGSMITH_API_KEY");
     this.http = new HTTP({
       baseUrl: url,
       apiKey: key,
@@ -47,7 +47,7 @@ export class IngestClient {
 
   async submitBatch(batch: IngestBatch): Promise<IngestAck> {
     const payload: IngestBatch = {
-      sdk: "tracebility-ts",
+      sdk: "langprobe-ts",
       sdk_version: "0.0.1",
       schema_version: 1,
       ...batch,

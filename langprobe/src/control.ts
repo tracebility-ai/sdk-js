@@ -217,8 +217,8 @@ export class ControlClient {
 
   constructor(opts: ControlClientOptions) {
     const url =
-      opts.apiUrl ?? envFirst("TRACEBILITY_API_URL") ?? "http://localhost:7081";
-    const key = opts.apiKey ?? envFirst("TRACEBILITY_API_KEY");
+      opts.apiUrl ?? envFirst("LANGPROBE_API_URL") ?? "http://localhost:7081";
+    const key = opts.apiKey ?? envFirst("LANGPROBE_API_KEY");
     this.http = new HTTP({
       baseUrl: url,
       apiKey: key,

@@ -1,7 +1,7 @@
 {
-  "name": "tracebility-feedback-browser",
+  "name": "langprobe-feedback-browser",
   "version": "0.0.1",
-  "description": "Browser-side SDK for posting end-user feedback (thumbs / scores / comments) to a tracebility ingest host using a public tbf_pub_* key. Zero deps, ~2KB minified.",
+  "description": "Browser-side SDK for posting end-user feedback (thumbs / scores / comments) to a langprobe ingest host using a public tbf_pub_* key. Zero deps, ~2KB minified.",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -31,7 +31,7 @@
     "observability",
     "feedback",
     "tracing",
-    "tracebility"
+    "langprobe"
   ],
   "devDependencies": {
     "typescript": "^5.4.0"

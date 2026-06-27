@@ -2,11 +2,11 @@
  * Internal HTTP transport — shared between Ingest and Control clients.
  *
  * Uses `fetch` (Node 18+, browsers). Tests inject `fetchImpl`. We
- * never swallow non-2xx responses — they raise `TracebilityHTTPError`
+ * never swallow non-2xx responses — they raise `LangprobeHTTPError`
  * with the response body so the caller can react.
  */
 
-import { TracebilityHTTPError } from "./errors.js";
+import { LangprobeHTTPError } from "./errors.js";
 
 export function envFirst(...names: string[]): string | undefined {
   if (typeof process === "undefined" || process.env == null) return undefined;
@@ -40,14 +40,14 @@ export class HTTP {
     this.baseUrl = normalizeHost(opts.baseUrl);
     this.apiKey = opts.apiKey;
     this.timeoutMs = opts.timeoutMs ?? 10000;
-    this.userAgent = opts.userAgent ?? "tracebility-ts/0.0.1";
+    this.userAgent = opts.userAgent ?? "langprobe-ts/0.0.1";
     if (opts.fetchImpl) {
       this.fetchImpl = opts.fetchImpl;
     } else if (typeof fetch === "function") {
       this.fetchImpl = fetch.bind(globalThis);
     } else {
       throw new Error(
-        "tracebility: fetch is not available; pass options.fetchImpl or upgrade to Node 18+",
+        "langprobe: fetch is not available; pass options.fetchImpl or upgrade to Node 18+",
       );
     }
   }
@@ -111,7 +111,7 @@ export class HTTP {
       });
       if (res.status >= 400) {
         const text = await res.text().catch(() => "");
-        throw new TracebilityHTTPError(res.status, text, `${this.baseUrl}${path}`);
+        throw new LangprobeHTTPError(res.status, text, `${this.baseUrl}${path}`);
       }
       if (res.status === 204 || res.headers.get("content-length") === "0") {
         return undefined as unknown as T;

@@ -2,7 +2,7 @@
  * wrapOpenAI / wrapAnthropic — auto-tracing client wrappers.
  *
  * Hand us a vendor SDK client; we return a Proxy that intercepts the
- * calls we care about and emits one tracebility run per invocation.
+ * calls we care about and emits one langprobe run per invocation.
  * Everything else passes through.
  *
  * We do NOT import the vendor SDKs; the proxy inspects whatever you
@@ -186,10 +186,10 @@ function summarizeOpenAI(result: unknown): Record<string, unknown> {
 
 export function wrapOpenAI<T extends object>(
   client: T,
-  options: { tracebilityClient?: Client } = {},
+  options: { langprobeClient?: Client } = {},
 ): T {
   const cfg: SubPathConfig = {
-    client: getClient(options.tracebilityClient),
+    client: getClient(options.langprobeClient),
     vendor: "openai",
     pathPrefix: [],
     tracedAt: ["chat", "completions", "create"],
@@ -226,10 +226,10 @@ function summarizeAnthropic(result: unknown): Record<string, unknown> {
 
 export function wrapAnthropic<T extends object>(
   client: T,
-  options: { tracebilityClient?: Client } = {},
+  options: { langprobeClient?: Client } = {},
 ): T {
   const cfg: SubPathConfig = {
-    client: getClient(options.tracebilityClient),
+    client: getClient(options.langprobeClient),
     vendor: "anthropic",
     pathPrefix: [],
     tracedAt: ["messages", "create"],
