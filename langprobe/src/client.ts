@@ -1,11 +1,11 @@
 /**
- * `TracebilityClient` — bundles ingest + control under one object.
+ * `LangprobeClient` — bundles ingest + control under one object.
  *
  * Use this when your service does both write and read.
  *
  * Configuration:
- *   TRACEBILITY_INGEST_URL / TRACEBILITY_INGEST_KEY  → write path
- *   TRACEBILITY_API_URL    / TRACEBILITY_API_KEY     → read path
+ *   LANGPROBE_INGEST_URL / LANGPROBE_INGEST_KEY  → write path
+ *   LANGPROBE_API_URL    / LANGPROBE_API_KEY     → read path
  *
  * In production these typically point at different hosts (ingest on
  * a public host with API-key auth, control on an internal/admin host
@@ -17,7 +17,7 @@ import { ControlClient } from "./control.js";
 import { IngestClient } from "./ingest.js";
 import type { IngestBatch, IngestRun, IngestSpan } from "./models.js";
 
-export interface TracebilityClientOptions {
+export interface LangprobeClientOptions {
   projectId: string;
   ingestUrl?: string;
   ingestKey?: string;
@@ -28,7 +28,7 @@ export interface TracebilityClientOptions {
   apiFetch?: typeof fetch;
 }
 
-export class TracebilityClient {
+export class LangprobeClient {
   readonly projectId: string;
   readonly ingest: IngestClient;
   readonly control: ControlClient;
@@ -44,7 +44,7 @@ export class TracebilityClient {
   readonly comparisons: ControlClient["comparisons"];
   readonly playground: ControlClient["playground"];
 
-  constructor(opts: TracebilityClientOptions) {
+  constructor(opts: LangprobeClientOptions) {
     this.projectId = opts.projectId;
     this.ingest = new IngestClient({
       apiUrl: opts.ingestUrl,

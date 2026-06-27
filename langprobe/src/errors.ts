@@ -1,6 +1,6 @@
-export class TracebilityError extends Error {}
+export class LangprobeError extends Error {}
 
-export class TracebilityHTTPError extends TracebilityError {
+export class LangprobeHTTPError extends LangprobeError {
   readonly statusCode: number;
   readonly body: string;
   readonly url: string;

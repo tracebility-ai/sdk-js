@@ -1,32 +1,32 @@
-# tracebility — native TypeScript SDK
+# langprobe — native TypeScript SDK
 
-Tracebility-shaped TS client for the self-hosted tracebility platform.
+Langprobe-shaped TS client for the self-hosted langprobe platform.
 Two surfaces: **Ingest** (write traces) and **Control** (read +
 mutate runs/datasets/prompts/evals/etc).
 
 For LangSmith-compat callers, use the sibling package
-[`tracebility-langsmith-shim`](../sdk-typescript). This package is
-the tracebility-native surface.
+[`langprobe-langsmith-shim`](../sdk-typescript). This package is
+the langprobe-native surface.
 
 ## Install
 
 ```bash
-npm install tracebility
+npm install langprobe
 ```
 
 ## Configure
 
 | Env var | Purpose |
 |---|---|
-| `TRACEBILITY_INGEST_URL` | ingest-api host |
-| `TRACEBILITY_INGEST_KEY` | bearer token for ingest |
-| `TRACEBILITY_API_URL`    | control-plane API host |
-| `TRACEBILITY_API_KEY`    | bearer token for control |
+| `LANGPROBE_INGEST_URL` | ingest-api host |
+| `LANGPROBE_INGEST_KEY` | bearer token for ingest |
+| `LANGPROBE_API_URL`    | control-plane API host |
+| `LANGPROBE_API_KEY`    | bearer token for control |
 
 ## Trace your code
 
 ```ts
-import { trace, span } from "tracebility";
+import { trace, span } from "langprobe";
 
 const handle = trace(
   async (query: string): Promise<string> => {
@@ -47,7 +47,7 @@ const handle = trace(
 );
 
 await handle("how do I reset my password?");
-// → one tracebility run with two spans, posted to ingest-api
+// → one langprobe run with two spans, posted to ingest-api
 ```
 
 `trace` and `span` thread `run_id` / `parent_span_id` via
@@ -56,9 +56,9 @@ await handle("how do I reset my password?");
 ## Read from the control plane
 
 ```ts
-import { TracebilityClient } from "tracebility";
+import { LangprobeClient } from "langprobe";
 
-const client = new TracebilityClient({ projectId: "prj_..." });
+const client = new LangprobeClient({ projectId: "prj_..." });
 
 const runs = await client.runs.list({
   status: "error",
@@ -81,7 +81,7 @@ const session = await client.playground.run({
 - Methods return raw response objects (the server's pydantic JSON
   shape). We don't impose a parallel typed model — the wire shape
   evolves.
-- HTTP errors throw `TracebilityHTTPError` with `.statusCode`,
+- HTTP errors throw `LangprobeHTTPError` with `.statusCode`,
   `.body`, `.url`.
 - No third-party runtime deps; uses global `fetch` (Node 18+,
   browsers).

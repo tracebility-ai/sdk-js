@@ -1,5 +1,5 @@
 /**
- * `traceable` — wrap a function so each invocation is one tracebility run.
+ * `traceable` — wrap a function so each invocation is one langprobe run.
  *
  * Mirrors LangSmith's JS `traceable`. We thread `parent_run_id`
  * through nested calls via AsyncLocalStorage when available (Node)

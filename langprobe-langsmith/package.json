@@ -1,7 +1,7 @@
 {
-  "name": "tracebility-langsmith",
+  "name": "langprobe-langsmith",
   "version": "0.0.1",
-  "description": "Drop-in compat shim that lets LangSmith-style JS/TS code (Client + traceable + wrapOpenAI/wrapAnthropic) post to a tracebility ingest host. Nominative fair use only; not affiliated with LangChain Inc.",
+  "description": "Drop-in compat shim that lets LangSmith-style JS/TS code (Client + traceable + wrapOpenAI/wrapAnthropic) post to a langprobe ingest host. Nominative fair use only; not affiliated with LangChain Inc.",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.cjs",

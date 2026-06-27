@@ -1,5 +1,5 @@
 /**
- * Browser SDK for posting end-user feedback to a tracebility ingest host.
+ * Browser SDK for posting end-user feedback to a langprobe ingest host.
  *
  * The wire path is `POST /v1/feedback`. Auth is a public-prefix
  * `tbf_pub_*` key that the server validates against
@@ -65,11 +65,11 @@ export class FeedbackClient {
   constructor(init: FeedbackInit) {
     if (!init.key || !init.key.startsWith("tbf_pub_")) {
       throw new Error(
-        "tracebility-feedback: `key` must be a tbf_pub_* public key",
+        "langprobe-feedback: `key` must be a tbf_pub_* public key",
       );
     }
     if (!init.endpoint) {
-      throw new Error("tracebility-feedback: `endpoint` is required");
+      throw new Error("langprobe-feedback: `endpoint` is required");
     }
     this.key = init.key;
     this.endpoint = init.endpoint.replace(/\/+$/, "");
@@ -79,7 +79,7 @@ export class FeedbackClient {
       (typeof fetch === "function" ? fetch.bind(globalThis) : null!);
     if (!this.fetchImpl) {
       throw new Error(
-        "tracebility-feedback: fetch is not available; pass init.fetchImpl",
+        "langprobe-feedback: fetch is not available; pass init.fetchImpl",
       );
     }
   }
@@ -188,7 +188,7 @@ export function submit(payload: FeedbackPayload): Promise<FeedbackResult> {
   if (!_global) {
     return Promise.resolve({
       ok: false,
-      error: "tracebility-feedback: call init({key, endpoint}) first",
+      error: "langprobe-feedback: call init({key, endpoint}) first",
     });
   }
   return _global.submit(payload);

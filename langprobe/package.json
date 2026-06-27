@@ -1,7 +1,7 @@
 {
-  "name": "tracebility",
+  "name": "langprobe",
   "version": "0.0.1",
-  "description": "Native TypeScript SDK for tracebility — write traces, read runs/datasets/prompts/evals from the control-plane API.",
+  "description": "Native TypeScript SDK for langprobe — write traces, read runs/datasets/prompts/evals from the control-plane API.",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -30,7 +30,7 @@
     "llm",
     "observability",
     "tracing",
-    "tracebility"
+    "langprobe"
   ],
   "devDependencies": {
     "@types/node": "^20.0.0",
